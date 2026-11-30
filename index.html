@@ -8,26 +8,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5f6b,#a2a4b5);--line:light-dark(#e3e4ea,#262838);--card:light-dark(#fafafc,#141627);--acc:light-dark(#1d2bd8,#8d97ff);--accbg:light-dark(#eef0ff,#1b1f45);--ok:light-dark(#0f7a3d,#5fd393);--bad:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5f6b,#a2a4b5);--line:light-dark(#e3e4ea,#262838);--card:light-dark(#fafafc,#141627);--acc:light-dark(#1d2bd8,#8d97ff);--accbg:light-dark(#eef0ff,#1b1f45);--ok:light-dark(#0f7a3d,#5fd393);--bad:light-dark(#b3261e,#ff8a80);--grid:light-dark(#f1f2f6,#1b1d30)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
-.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
-header{padding:40px 0 20px}
+.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:40px 0 16px}
 h1{font-size:clamp(32px,6vw,48px)}
-.sub{color:var(--mute);margin:10px 0 0;max-width:62ch}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.sub{color:var(--mute);margin:10px 0 0;max-width:64ch}
+details.help{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;padding:4px 16px;background:var(--card)}
+details.help summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.help ol{margin:4px 0 14px;padding-left:20px}
+details.help li{margin:6px 0}
+kbd{font:13px Inter,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--bg)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0;margin-top:16px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 select,input,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
 input{flex:1 1 200px}
 button{cursor:pointer;font-weight:500}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.sm{min-height:36px;font-size:14px;padding:0 12px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .score{display:flex;gap:16px;align-items:center;margin-top:12px;font-size:14px;color:var(--mute)}
 .meter{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden;display:flex}
 .meter i{display:block;height:100%}
-.list{padding:24px 0 80px;display:grid;gap:18px}
-.q{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px clamp(16px,3vw,26px)}
+.list{padding:24px 0 80px;display:grid;gap:22px}
+.q{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px clamp(14px,3vw,26px)}
 .qh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
 .qn{font-family:Spectral,serif;font-size:26px;color:var(--acc)}
 .tag{font-size:13px;color:var(--mute)}
@@ -35,34 +41,62 @@ button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .opts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 .opts li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg);white-space:pre-wrap}
 .show .opts li.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
-.ans{display:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:16px}
+.part{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.ph{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ph b{font-family:Spectral,serif;font-size:20px}
+.req{margin:6px 0 0;white-space:pre-wrap}
+.ans{display:none;margin-top:14px}
 .show .ans{display:block}
 .ansbox{background:var(--accbg);border-radius:10px;padding:12px 16px;font-weight:600}
 .ansbox span{font-weight:400;color:var(--mute);font-size:14px;display:block}
-.work{white-space:pre-wrap;margin:14px 0 0}
-.work h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
-.scroll{overflow-x:auto;margin-top:12px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;white-space:nowrap}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.blk{margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.blkh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--grid);border-bottom:1px solid var(--line)}
+.blkh span{font-size:13px;font-weight:600;color:var(--mute)}
+.blkh div{display:flex;gap:6px;flex-wrap:wrap}
+.doc{padding:14px 16px}
+.doc p{margin:0 0 10px}
+.doc h5{margin:14px 0 6px;font-size:16px}
+.doc h5:first-child{margin-top:0}
+.doc ul{margin:0 0 10px;padding-left:22px}
+.sheet{overflow-x:auto}
+.sheet table{border-collapse:collapse;font-size:14px;width:max-content;min-width:100%}
+.sheet th,.sheet td{border:1px solid var(--line);padding:5px 10px;white-space:nowrap}
+.sheet th{background:var(--grid);color:var(--mute);font-weight:500;font-size:12px;text-align:center}
+.sheet td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sheet td.f{color:var(--acc)}
+.sheet th.rn{padding:0}
+.sheet th.rn button{border:0;border-radius:0;min-height:30px;width:100%;background:none;font-size:12px;color:var(--mute);padding:0 8px}
+.why{margin-top:14px;white-space:pre-wrap;border-left:3px solid var(--acc);padding:4px 0 4px 14px}
+.why h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .acts button{font-size:14px}
 .acts .got.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .acts .miss.on{background:var(--bad);border-color:var(--bad);color:#fff}
 .empty{border:2px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--mute)}
 .empty b{display:block;font-family:Spectral,serif;font-size:24px;color:var(--ink);margin-bottom:6px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:600px){.row>*{flex:1 1 100%}}
-@media print{:root{color-scheme:light}.bar,.acts,.toast{display:none}.q{break-inside:avoid;background:#fff}.ans{display:block!important}}
+@media print{:root{color-scheme:light}.bar,.acts,.toast,.blkh div,details.help{display:none}.q{break-inside:avoid-page;background:#fff}.ans{display:block!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <h1>ACCA mock exam answers</h1>
-<p class="sub">Try each question first, then tap <b>Show answer</b> to see the correct answer and the working. Mark yourself to track your score.</p>
+<p class="sub">Try each requirement yourself first, then open the answer. Each answer is split the way the exam screen is: text for the word processing area, and a grid for the spreadsheet area.</p>
+<details class="help">
+<summary>How to paste these into the ACCA exam platform</summary>
+<ol>
+<li><b>Word processing area:</b> press <b>Copy text</b>, click inside the word response box on the platform, then press <kbd>Ctrl</kbd>+<kbd>V</kbd>. If bold or bullets don't come through, use <b>Copy plain</b> and add formatting with the platform's toolbar.</li>
+<li><b>Spreadsheet area:</b> click cell <b>A1</b> first, then press <b>Copy with formulas</b> and <kbd>Ctrl</kbd>+<kbd>V</kbd>. The formulas point at cells assuming the grid starts at A1, so pasting anywhere else breaks them.</li>
+<li>If the spreadsheet only takes one cell at a time, press a <b>row number</b> on the left of the grid to copy just that row, or use <b>Copy values</b> and type the formulas yourself.</li>
+<li>Use the keyboard shortcuts. Right-click menus often don't work inside the exam software.</li>
+<li>The spreadsheets here only use plain arithmetic and SUM, with discount factors worked out openly, because markers want to follow your workings.</li>
+<li>Timing for AFM: 3 hours 15 minutes for 100 marks, so roughly 1.95 minutes a mark. Use the marks next to each part to pace yourself.</li>
+</ol>
+</details>
 </header>
 </div>
 <div class="bar"><div class="wrap">
@@ -70,7 +104,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <select id="exam" aria-label="Choose mock exam"></select>
 <input id="search" type="search" placeholder="Search questions, topics, answers">
 <button id="all" class="pri" type="button">Show all answers</button>
-<button id="copy" type="button">Copy all</button>
+<button id="fx" type="button">Show formulas</button>
 <button id="print" type="button">Print / save PDF</button>
 </div>
 <div class="score" id="score"></div>
@@ -79,33 +113,93 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
-/* Each entry: exam, n, section, topic, marks, q, options[], answer, why, table[[...]] */
+/* Question formats
+   Objective:  {exam,n,section,topic,marks,q,options[],answer,why}
+   Written:    {exam,n,section,topic,marks,q,parts:[{id,marks,req,word,sheet,why}]}
+     word:  text; "## " heading line, "- " bullet line, **bold**, blank line between paragraphs
+     sheet: rows of cells; a cell is text/number or {f:"=B2*C2", v:"363.6"} (grid starts at A1) */
 const QUESTIONS = [
+{exam:"Paste test (sample)",n:"1",section:"Sample",topic:"Try the copy buttons here before the mock",marks:4,
+ q:"Sample question for testing the copy and paste only. A project costs $1,000k now and returns $400k, $450k and $500k over the next three years. Cost of capital 10%.",
+ parts:[
+ {id:"(a)",marks:2,req:"Calculate the NPV of the project.",
+  sheet:[
+   ["$000","Year 0","Year 1","Year 2","Year 3"],
+   ["Cash flow",-1000,400,450,500],
+   ["DF @ 10%",{f:"=1/1.1^0",v:"1.000"},{f:"=1/1.1^1",v:"0.909"},{f:"=1/1.1^2",v:"0.826"},{f:"=1/1.1^3",v:"0.751"}],
+   ["PV",{f:"=B2*B3",v:"(1,000.0)"},{f:"=C2*C3",v:"363.6"},{f:"=D2*D3",v:"371.9"},{f:"=E2*E3",v:"375.7"}],
+   ["NPV",{f:"=SUM(B4:E4)",v:"111.2"}]
+  ],
+  why:"Straight NPV. Discount factors are typed as formulas so the marker can see the rate, and the NPV is just the sum of the PV row."},
+ {id:"(b)",marks:2,req:"Advise whether the project should go ahead.",
+  word:"## Recommendation\nThe project gives a positive NPV of about $111k at 10%, so on the numbers it adds value for shareholders and should go ahead.\n\nBefore committing, the board should check:\n- how reliable the year 3 cash flow is, since it makes up the biggest share of the PV\n- whether 10% properly reflects the risk of this project rather than the company as a whole",
+  why:"Two marks: one for the decision tied to the NPV, one for a sensible caveat. Keep it short, that is all two marks needs."}
+ ]}
 ];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const marks=store.get('acca-marks',{});
 const shown=new Set();
-let showAll=false;
-const exams=[...new Set(QUESTIONS.map(q=>q.exam||'Mock exam'))];
+let showAll=false, showFx=false;
 const $=id=>document.getElementById(id);
-const key=q=>(q.exam||'Mock exam')+'|'+q.n;
+const exOf=q=>q.exam||'Mock exam';
+const key=q=>exOf(q)+'|'+q.n;
+const exams=[...new Set(QUESTIONS.map(exOf))];
+const parts={};
 
-$('exam').innerHTML=exams.length?exams.map(e=>`<option>${esc(e)}</option>`).join(''):'<option>No mocks yet</option>';
-$('exam').value=store.get('acca-exam',exams[0])||exams[0]||'';
-if(!exams.includes($('exam').value)&&exams.length)$('exam').value=exams[0];
+$('exam').innerHTML=exams.map(e=>`<option>${esc(e)}</option>`).join('');
+const saved=store.get('acca-exam',null);
+$('exam').value=exams.includes(saved)?saved:exams[exams.length-1];
 
+/* word text -> html / plain */
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function wordHtml(t){
+  const out=[];let ul=null;
+  for(const line of String(t).split('\n')){
+    if(/^- /.test(line)){ul=ul||[];ul.push(`<li>${inl(line.slice(2))}</li>`);continue}
+    if(ul){out.push(`<ul>${ul.join('')}</ul>`);ul=null}
+    if(/^## /.test(line))out.push(`<h5>${inl(line.slice(3))}</h5>`);
+    else if(line.trim())out.push(`<p>${inl(line)}</p>`);
+  }
+  if(ul)out.push(`<ul>${ul.join('')}</ul>`);
+  return out.join('');
+}
+const wordPlain=t=>String(t).replace(/^## /gm,'').replace(/\*\*(.+?)\*\*/g,'$1');
+
+/* sheet helpers */
+const cv=c=>c&&typeof c==='object'?(c.v??''):(c??'');
+const cf=c=>c&&typeof c==='object'?(c.f??c.v??''):(c??'');
+const isNum=s=>/^[\s(\-$£€]*[\d,.]+[)%km]?\s*$/i.test(String(s));
+const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+function sheetHtml(rows,pk){
+  const w=Math.max(...rows.map(r=>r.length));
+  const head=`<tr><th></th>${Array.from({length:w},(_,i)=>`<th>${col(i)}</th>`).join('')}</tr>`;
+  const body=rows.map((r,ri)=>`<tr><th class="rn"><button type="button" data-copy="row" data-p="${pk}" data-r="${ri}" title="Copy row ${ri+1}">${ri+1}</button></th>${Array.from({length:w},(_,ci)=>{const c=r[ci];const fx=c&&typeof c==='object'&&c.f;const shownTxt=showFx&&fx?c.f:cv(c);return `<td class="${isNum(cv(c))?'n':''}${showFx&&fx?' f':''}">${esc(shownTxt)}</td>`}).join('')}</tr>`).join('');
+  return `<table>${head}${body}</table>`;
+}
+const tsv=(rows,get)=>rows.map(r=>r.map(get).join('\t')).join('\n');
+
+function partHtml(q,p,pi){
+  const pk=key(q)+'#'+pi; parts[pk]=p;
+  return `<div class="part">
+    <div class="ph"><b>${esc(p.id||'')}</b><span class="tag">${p.marks?esc(p.marks)+' marks':''}</span></div>
+    ${p.req?`<p class="req">${esc(p.req)}</p>`:''}
+    <div class="ans">
+      ${p.word?`<div class="blk"><div class="blkh"><span>Word processing area</span><div><button class="sm" type="button" data-copy="rich" data-p="${pk}">Copy text</button><button class="sm" type="button" data-copy="plain" data-p="${pk}">Copy plain</button></div></div><div class="doc">${wordHtml(p.word)}</div></div>`:''}
+      ${p.sheet?`<div class="blk"><div class="blkh"><span>Spreadsheet area (paste at A1)</span><div><button class="sm" type="button" data-copy="fx" data-p="${pk}">Copy with formulas</button><button class="sm" type="button" data-copy="vals" data-p="${pk}">Copy values</button></div></div><div class="sheet">${sheetHtml(p.sheet,pk)}</div></div>`:''}
+      ${p.why?`<div class="why"><h4>Why, and what the marker looks for</h4>${esc(p.why)}</div>`:''}
+    </div>
+  </div>`;
+}
 const letter=o=>(String(o).match(/^\s*([A-H])[\s.)]/)||[])[1];
-const tbl=t=>t&&t.length?`<div class="scroll"><table>${t.map((r,i)=>`<tr>${r.map(c=>{const num=/^[\s(\-$£€]*[\d,.]+[)%]?\s*$/.test(String(c));const tag=i===0?'th':'td';return `<${tag}${num?' class="n"':''}>${esc(c)}</${tag}>`}).join('')}</tr>`).join('')}</table></div>`:'';
 
 function current(){
   const ex=$('exam').value, s=$('search').value.trim().toLowerCase();
-  return QUESTIONS.filter(q=>(q.exam||'Mock exam')===ex&&(!s||JSON.stringify(q).toLowerCase().includes(s)));
+  return QUESTIONS.filter(q=>exOf(q)===ex&&(!s||JSON.stringify(q).toLowerCase().includes(s)));
 }
 function render(){
   const qs=current();
-  if(!QUESTIONS.length){$('list').innerHTML='<div class="empty"><b>No questions yet</b>Send screenshots of your mock questions in the chat and the answers will appear here.</div>';score();return}
   if(!qs.length){$('list').innerHTML='<div class="empty"><b>No matches</b>Try a different search.</div>';score();return}
   $('list').innerHTML=qs.map(q=>{
     const k=key(q), m=marks[k], open=showAll||shown.has(k);
@@ -113,13 +207,10 @@ function render(){
     const opts=(q.options||[]).map(o=>{const L=letter(o);const right=L&&new RegExp('\\b'+L+'\\b').test(ans.split(/[—:-]/)[0]);return `<li class="${right?'right':''}">${esc(o)}</li>`}).join('');
     return `<article class="q${open?' show':''}" data-k="${esc(k)}">
       <div class="qh"><span class="qn">Q${esc(q.n)}</span><span class="tag">${esc([q.section,q.topic,q.marks?q.marks+' marks':''].filter(Boolean).join(' · '))}</span></div>
-      <p class="qt">${esc(q.q)}</p>
+      ${q.q?`<p class="qt">${esc(q.q)}</p>`:''}
       ${opts?`<ul class="opts">${opts}</ul>`:''}
-      <div class="ans">
-        <div class="ansbox"><span>Answer</span>${esc(ans)}</div>
-        ${q.why?`<div class="work"><h4>Working and explanation</h4>${esc(q.why)}</div>`:''}
-        ${tbl(q.table)}
-      </div>
+      ${ans?`<div class="ans"><div class="ansbox"><span>Answer</span>${esc(ans)}</div>${q.why?`<div class="why"><h4>Why</h4>${esc(q.why)}</div>`:''}</div>`:''}
+      ${(q.parts||[]).map((p,i)=>partHtml(q,p,i)).join('')}
       <div class="acts">
         <button type="button" data-a="toggle">${open?'Hide answer':'Show answer'}</button>
         <button type="button" class="got${m==='got'?' on':''}" data-a="got">I got it right</button>
@@ -129,29 +220,44 @@ function render(){
   score();
 }
 function score(){
-  const ex=$('exam').value, qs=QUESTIONS.filter(q=>(q.exam||'Mock exam')===ex);
+  const qs=QUESTIONS.filter(q=>exOf(q)===$('exam').value);
   const n=qs.length, g=qs.filter(q=>marks[key(q)]==='got').length, b=qs.filter(q=>marks[key(q)]==='miss').length;
   $('score').innerHTML=n?`<span>${n} questions</span><div class="meter" aria-hidden="true"><i style="width:${g/n*100}%;background:var(--ok)"></i><i style="width:${b/n*100}%;background:var(--bad)"></i></div><span>${g} right · ${b} missed</span>`:'';
 }
+async function copy(plain,html){
+  try{
+    if(html&&window.ClipboardItem){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})])}
+    else await navigator.clipboard.writeText(plain);
+    toast('Copied, now paste with Ctrl+V');
+  }catch{
+    const t=document.createElement('textarea');t.value=plain;document.body.appendChild(t);t.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch{}
+    t.remove();toast(ok?'Copied, now paste with Ctrl+V':'Copy was blocked by the browser');
+  }
+}
 $('list').addEventListener('click',e=>{
+  const c=e.target.closest('button[data-copy]');
+  if(c){const p=parts[c.dataset.p],t=c.dataset.copy;
+    if(t==='rich')copy(wordPlain(p.word),wordHtml(p.word));
+    else if(t==='plain')copy(wordPlain(p.word));
+    else if(t==='fx')copy(tsv(p.sheet,cf));
+    else if(t==='vals')copy(tsv(p.sheet,cv));
+    else if(t==='row')copy(tsv([p.sheet[+c.dataset.r]],cf));
+    return}
   const b=e.target.closest('button[data-a]'); if(!b)return;
   const k=b.closest('.q').dataset.k, a=b.dataset.a;
   if(a==='toggle'){
     if(showAll){showAll=false;$('all').textContent='Show all answers';QUESTIONS.forEach(q=>shown.add(key(q)));shown.delete(k)}
     else shown.has(k)?shown.delete(k):shown.add(k);
-  }
-  else{marks[k]=marks[k]===a?undefined:a; store.set('acca-marks',marks)}
+  }else{marks[k]=marks[k]===a?undefined:a;store.set('acca-marks',marks)}
   render();
 });
 $('all').onclick=()=>{showAll=!showAll;shown.clear();$('all').textContent=showAll?'Hide all answers':'Show all answers';render()};
+$('fx').onclick=()=>{showFx=!showFx;$('fx').textContent=showFx?'Show values':'Show formulas';render()};
 $('exam').onchange=()=>{store.set('acca-exam',$('exam').value);render()};
 $('search').oninput=render;
 $('print').onclick=()=>window.print();
-$('copy').onclick=async()=>{
-  const txt=current().map(q=>[`Q${q.n}${q.topic?' ('+q.topic+')':''}`,q.q,...(q.options||[]),'Answer: '+q.answer,q.why?'Working: '+q.why:'',...(q.table||[]).map(r=>r.join('\t'))].filter(Boolean).join('\n')).join('\n\n');
-  try{await navigator.clipboard.writeText(txt||'No questions yet');toast('Copied to clipboard')}catch{toast('Copy was blocked by the browser')}
-};
-function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)}
 render();
 }
 </script>
