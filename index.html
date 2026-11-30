@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ACCA Mock Answers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5f6b,#a2a4b5);--line:light-dark(#e3e4ea,#262838);--card:light-dark(#fafafc,#141627);--acc:light-dark(#1d2bd8,#8d97ff);--accbg:light-dark(#eef0ff,#1b1f45);--ok:light-dark(#0f7a3d,#5fd393);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:40px 0 20px}
+h1{font-size:clamp(32px,6vw,48px)}
+.sub{color:var(--mute);margin:10px 0 0;max-width:62ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+input{flex:1 1 200px}
+button{cursor:pointer;font-weight:500}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.score{display:flex;gap:16px;align-items:center;margin-top:12px;font-size:14px;color:var(--mute)}
+.meter{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.list{padding:24px 0 80px;display:grid;gap:18px}
+.q{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px clamp(16px,3vw,26px)}
+.qh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.qn{font-family:Spectral,serif;font-size:26px;color:var(--acc)}
+.tag{font-size:13px;color:var(--mute)}
+.qt{white-space:pre-wrap;margin:10px 0 0}
+.opts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.opts li{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg);white-space:pre-wrap}
+.show .opts li.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.ans{display:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:16px}
+.show .ans{display:block}
+.ansbox{background:var(--accbg);border-radius:10px;padding:12px 16px;font-weight:600}
+.ansbox span{font-weight:400;color:var(--mute);font-size:14px;display:block}
+.work{white-space:pre-wrap;margin:14px 0 0}
+.work h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts button{font-size:14px}
+.acts .got.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.acts .miss.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--mute)}
+.empty b{display:block;font-family:Spectral,serif;font-size:24px;color:var(--ink);margin-bottom:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.row>*{flex:1 1 100%}}
+@media print{:root{color-scheme:light}.bar,.acts,.toast{display:none}.q{break-inside:avoid;background:#fff}.ans{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>ACCA mock exam answers</h1>
+<p class="sub">Try each question first, then tap <b>Show answer</b> to see the correct answer and the working. Mark yourself to track your score.</p>
+</header>
+</div>
+<div class="bar"><div class="wrap">
+<div class="row">
+<select id="exam" aria-label="Choose mock exam"></select>
+<input id="search" type="search" placeholder="Search questions, topics, answers">
+<button id="all" class="pri" type="button">Show all answers</button>
+<button id="copy" type="button">Copy all</button>
+<button id="print" type="button">Print / save PDF</button>
+</div>
+<div class="score" id="score"></div>
+</div></div>
+<div class="wrap"><main class="list" id="list"></main></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* Each entry: exam, n, section, topic, marks, q, options[], answer, why, table[[...]] */
+const QUESTIONS = [
+];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const marks=store.get('acca-marks',{});
+const shown=new Set();
+let showAll=false;
+const exams=[...new Set(QUESTIONS.map(q=>q.exam||'Mock exam'))];
+const $=id=>document.getElementById(id);
+const key=q=>(q.exam||'Mock exam')+'|'+q.n;
+
+$('exam').innerHTML=exams.length?exams.map(e=>`<option>${esc(e)}</option>`).join(''):'<option>No mocks yet</option>';
+$('exam').value=store.get('acca-exam',exams[0])||exams[0]||'';
+if(!exams.includes($('exam').value)&&exams.length)$('exam').value=exams[0];
+
+const letter=o=>(String(o).match(/^\s*([A-H])[\s.)]/)||[])[1];
+const tbl=t=>t&&t.length?`<div class="scroll"><table>${t.map((r,i)=>`<tr>${r.map(c=>{const num=/^[\s(\-$£€]*[\d,.]+[)%]?\s*$/.test(String(c));const tag=i===0?'th':'td';return `<${tag}${num?' class="n"':''}>${esc(c)}</${tag}>`}).join('')}</tr>`).join('')}</table></div>`:'';
+
+function current(){
+  const ex=$('exam').value, s=$('search').value.trim().toLowerCase();
+  return QUESTIONS.filter(q=>(q.exam||'Mock exam')===ex&&(!s||JSON.stringify(q).toLowerCase().includes(s)));
+}
+function render(){
+  const qs=current();
+  if(!QUESTIONS.length){$('list').innerHTML='<div class="empty"><b>No questions yet</b>Send screenshots of your mock questions in the chat and the answers will appear here.</div>';score();return}
+  if(!qs.length){$('list').innerHTML='<div class="empty"><b>No matches</b>Try a different search.</div>';score();return}
+  $('list').innerHTML=qs.map(q=>{
+    const k=key(q), m=marks[k], open=showAll||shown.has(k);
+    const ans=String(q.answer||'');
+    const opts=(q.options||[]).map(o=>{const L=letter(o);const right=L&&new RegExp('\\b'+L+'\\b').test(ans.split(/[—:-]/)[0]);return `<li class="${right?'right':''}">${esc(o)}</li>`}).join('');
+    return `<article class="q${open?' show':''}" data-k="${esc(k)}">
+      <div class="qh"><span class="qn">Q${esc(q.n)}</span><span class="tag">${esc([q.section,q.topic,q.marks?q.marks+' marks':''].filter(Boolean).join(' · '))}</span></div>
+      <p class="qt">${esc(q.q)}</p>
+      ${opts?`<ul class="opts">${opts}</ul>`:''}
+      <div class="ans">
+        <div class="ansbox"><span>Answer</span>${esc(ans)}</div>
+        ${q.why?`<div class="work"><h4>Working and explanation</h4>${esc(q.why)}</div>`:''}
+        ${tbl(q.table)}
+      </div>
+      <div class="acts">
+        <button type="button" data-a="toggle">${open?'Hide answer':'Show answer'}</button>
+        <button type="button" class="got${m==='got'?' on':''}" data-a="got">I got it right</button>
+        <button type="button" class="miss${m==='miss'?' on':''}" data-a="miss">I missed it</button>
+      </div>
+    </article>`}).join('');
+  score();
+}
+function score(){
+  const ex=$('exam').value, qs=QUESTIONS.filter(q=>(q.exam||'Mock exam')===ex);
+  const n=qs.length, g=qs.filter(q=>marks[key(q)]==='got').length, b=qs.filter(q=>marks[key(q)]==='miss').length;
+  $('score').innerHTML=n?`<span>${n} questions</span><div class="meter" aria-hidden="true"><i style="width:${g/n*100}%;background:var(--ok)"></i><i style="width:${b/n*100}%;background:var(--bad)"></i></div><span>${g} right · ${b} missed</span>`:'';
+}
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]'); if(!b)return;
+  const k=b.closest('.q').dataset.k, a=b.dataset.a;
+  if(a==='toggle'){
+    if(showAll){showAll=false;$('all').textContent='Show all answers';QUESTIONS.forEach(q=>shown.add(key(q)));shown.delete(k)}
+    else shown.has(k)?shown.delete(k):shown.add(k);
+  }
+  else{marks[k]=marks[k]===a?undefined:a; store.set('acca-marks',marks)}
+  render();
+});
+$('all').onclick=()=>{showAll=!showAll;shown.clear();$('all').textContent=showAll?'Hide all answers':'Show all answers';render()};
+$('exam').onchange=()=>{store.set('acca-exam',$('exam').value);render()};
+$('search').oninput=render;
+$('print').onclick=()=>window.print();
+$('copy').onclick=async()=>{
+  const txt=current().map(q=>[`Q${q.n}${q.topic?' ('+q.topic+')':''}`,q.q,...(q.options||[]),'Answer: '+q.answer,q.why?'Working: '+q.why:'',...(q.table||[]).map(r=>r.join('\t'))].filter(Boolean).join('\n')).join('\n\n');
+  try{await navigator.clipboard.writeText(txt||'No questions yet');toast('Copied to clipboard')}catch{toast('Copy was blocked by the browser')}
+};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)}
+render();
+}
+</script>
+</body>
+</html>
