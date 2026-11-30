@@ -68,6 +68,13 @@ button.sm{min-height:36px;font-size:14px;padding:0 12px}
 .sheet th.rn button{border:0;border-radius:0;min-height:30px;width:100%;background:none;font-size:12px;color:var(--mute);padding:0 8px}
 .why{margin-top:14px;white-space:pre-wrap;border-left:3px solid var(--acc);padding:4px 0 4px 14px}
 .why h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button.on{background:var(--acc);color:#fff}
+details.errs{margin-top:12px;border:1px solid var(--bad);border-radius:10px;padding:2px 14px;background:color-mix(in srgb,var(--bad) 6%,var(--bg))}
+details.errs summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;color:var(--bad)}
+details.errs ol{margin:4px 0 12px;padding-left:20px}
+details.errs li{margin:6px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .acts button{font-size:14px}
 .acts .got.on{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -120,7 +127,7 @@ button.sm{min-height:36px;font-size:14px;padding:0 12px}
      sheet: rows of cells; a cell is text/number or {f:"=B2*C2", v:"363.6"} (grid starts at A1) */
 const QUESTIONS = [
 {exam:"AFM final mock (26-4)",n:"1",section:"Section A",topic:"Avira Ltd: currency and interest rate hedging, risk management",marks:50,
- q:"Avira Ltd ($) expects BC357m from Bordelan on 1 May (4 months). OTC forward from interest differentials and OTC $ options at BC84.00. Proceeds invested for 5 months, hedged with June $ futures. Cardonia sales falling as CM weakens. Report to the BoD needed for (b).",
+ q:"Avira Ltd ($) expects BC357m from Bordelan on 1 May (4 months). OTC forward from interest differentials and OTC $ options at BC84.00. Proceeds invested for 5 months, hedged with June $ futures. Cardonia sales falling as CM weakens. Report to the BoD needed for (b).\n\nEach part has a 'Version with mistakes' (about 21.5/50, 43%, including about 4/10 professional marks) and the correct answer. Open the red box under each part to see what is wrong and what it costs.",
  parts:[
  {id:"(a)",marks:6,req:"Explain the exposure from falling Cardonia sales revenue and suggest how it could be managed.",
   word:`## (a) Exposure from falling Cardonia sales
@@ -140,6 +147,25 @@ Ways to manage the exposure:
 - Grow sales in markets with more stable currencies, so that Cardonia becomes a smaller part of total revenue.
 
 All of these take time and money, so they should be weighed against how important the Cardonia market will be in future.`,
+  alt:{score:"2.5/6",
+   word:`## (a) Cardonia
+Avira Ltd is facing transaction exposure in Cardonia. Its sales there are priced in CM, and as the CM weakens against the $, each CM receipt converts into fewer $, so revenue in $ terms falls.
+
+The competitors from France and Germany are not affected in the same way because they are in the eurozone, which is why they have been able to take market share.
+
+The FD says this can't be managed with derivatives, but I don't fully agree. Avira Ltd could take out forward contracts on its expected CM receipts on a rolling basis, for example 6 to 12 months ahead. This would fix the $ value and stop revenue falling further.
+
+Other ways to manage it:
+- Buy raw materials in Cardonia so some costs are in CM (matching).
+- Increase prices in Cardonia to make up for the weaker CM.
+- Focus more on other markets like North America and Europe.`,
+   mistakes:[
+    "Calls it transaction exposure. It is economic exposure: a long-term effect on competitiveness and future cash flows, not the risk on specific invoices. (about 1 mark lost)",
+    "The point about the competitors is too loose. The real point is that their costs are in euro, so if the CM has weakened more against the $ than against the euro, they gain a price advantage over Avira. (about 0.5 mark lost)",
+    "Rolling forwards do not fix a long-term trend. Each new forward is set at the latest, worse rate, so they only delay the fall. The FD is actually right here. (about 1 mark lost)",
+    "Raising CM prices would make things worse, because Avira is already losing to the competitors on price. (no marks, and it weakens the answer)",
+    "Missing: local production, licensing or a joint venture, CM borrowing, competing on brand and quality, and checking whether currency is really the cause of the fall. (about 1 mark lost)"
+   ]},
   why:`Key word: economic exposure (long-term, affects competitiveness), not transaction exposure. Marks come from: defining it, linking it to the euro-based competitors, agreeing that derivatives cannot fix a long-term trend, and giving practical operational fixes (matching, local production, licensing, CM borrowing, diversifying). The point about checking whether currency is really the cause earns scepticism marks.`},
  {id:"(b)(i)",marks:7,req:"Report: $ receivable from Bordelan in four months using the OTC forward rate and the OTC option.",
   word:`REPORT
@@ -184,6 +210,50 @@ Assumption: the premium is financed from the overdraft at 5.4%.`,
    ["Spot rate on 1 May where option beats forward",{f:"=B2/(B7+B15)",v:"81.02"}],
    ["Forward better than option floor by ($)",{f:"=B7-B16",v:"156,122"}]
   ],
+  alt:{score:"3.5/7",
+   word:`REPORT
+To: Board of Directors, Avira Ltd
+From: Finance department
+Subject: Hedging the Bordelan receipt and short-term investment
+
+## 1. Introduction
+This report looks at hedging the BC357m receipt and investing the proceeds, and answers the board's questions. Workings are in the spreadsheet.
+
+## 2. Amounts receivable from Bordelan
+**Forward contract**
+Using the interest rate differential between Bordelan (6.6%) and Auravia (3.0%), the forward rate is BC86.94/$1. Avira Ltd would receive **$4,106,473** on 1 May.
+
+**OTC option**
+As Avira Ltd is receiving BC and buying $, it should buy $ call options at BC84.00/$1. This gives $4,250,000 on exercise. The premium is BC4.00 x 4,250,000 = BC17m, which is $202,381 at the spot rate. The net receipt is **$4,047,619**.
+
+The option will be exercised if the BC weakens past BC84.00/$1, otherwise it will be allowed to lapse.
+
+The option gives $4,047,619 and the forward gives $4,106,473, so the forward is better by $58,854.`,
+   sheet:[
+    ["(b)(i) Amounts receivable in $ on 1 May"],
+    ["Receipt (BC)",357000000],
+    ["Spot rate (BC per $1)",84],
+    ["Bordelan rate (6% + 0.6%)",{f:"=0.06+0.006",v:"0.066"}],
+    ["Auravia rate (3.3% - 0.3%)",{f:"=0.033-0.003",v:"0.030"}],
+    ["Forward rate (BC per $1)",{f:"=B3*(1+B4)/(1+B5)",v:"86.9359"}],
+    ["Forward: $ received",{f:"=B2/B6",v:"4,106,473"}],
+    [""],
+    ["OTC option: buy $ call at BC84.00"],
+    ["Exercise price (BC per $1)",84],
+    ["$ received on exercise",{f:"=B2/B10",v:"4,250,000"}],
+    ["Premium (BC)",{f:"=4*B11",v:"17,000,000"}],
+    ["Premium in $ at spot",{f:"=B12/B3",v:"202,381"}],
+    ["Option: net $ received",{f:"=B11-B13",v:"4,047,619"}],
+    [""],
+    ["Forward better than option by ($)",{f:"=B7-B14",v:"58,854"}]
+   ],
+   mistakes:[
+    "The forward rate uses the annual rates (6.6% and 3.0%) without adjusting them for 4 months. It should be 84 x (1 + 0.066 x 4/12) / (1 + 0.030 x 4/12) = BC84.998/$1, giving $4,200,098, not $4,106,473. (about 1.5 marks lost; the method still gets some credit)",
+    "No interest is added to the premium, even though it is paid 4 months before the receipt. The correct cost is $206,024, so the net option receipt is $4,043,976. (about 1 mark lost)",
+    "No breakeven and no explanation of when the option would beat the forward (spot better than about BC81.02/$1 on 1 May). (about 1 mark lost)",
+    "Because the forward is wrong, the gap between forward and option shows as $58,854 instead of $156,122. (follow-through: no extra marks lost here, but it weakens the comments in (iii))",
+    "Doesn't say why the put option is not used. (minor)"
+   ]},
   why:`Forward: spot x (1 + BC rate x 4/12) / (1 + $ rate x 4/12), using the adjusted rates from the exhibit (6% + 60bp and 3.3% - 30bp). With BC per $ quotes, the higher-interest currency (BC) trades at a forward discount, so you get more BC per $.
 Option: you receive BC and want $, so you buy $ CALLS. Premium is in BC and paid upfront, so convert at spot, then add 4 months' interest (the 5.4% overdraft is the only borrowing rate given; say this is your assumption). A breakeven spot rate is a quick win for analysis marks.`},
  {id:"(b)(ii)",marks:9,req:"Report: interest return in $ when futures hedge a 0.5% rise or fall in rates; include number of contracts and futures gain/loss.",
@@ -225,6 +295,49 @@ Whichever way rates move, Avira Ltd earns about $59,501, an effective rate of **
    [""],
    ["Unhedged at today's 3.0% (for comparison)",{f:"=B22*B5*5/12",v:"52,501"}]
   ],
+  alt:{score:"4.5/9",
+   word:`## 3. Interest return on the short-term investment
+The $4,106,473 received on 1 May will be invested for five months at base rate less 0.3%. To hedge against interest rate changes, Avira Ltd should **sell** June $ futures now and close the position on 1 May.
+
+Number of contracts: $4,106,473 / $500,000 = 8.2, so **8 contracts**.
+
+Basis today is 0.60 (96.70 - 96.10). With 6 months to expiry and 2 months left on 1 May, the unexpired basis is 0.20.
+
+Results:
+- Base rate up 0.5% to 3.8%: deposit interest at 3.5% = $59,886. Futures closed at 96.00, a gain of 10 ticks = $1,000. **Net $60,886** (3.56%).
+- Base rate down 0.5% to 2.8%: deposit interest at 2.5% = $42,776. Futures closed at 97.00, a loss of 90 ticks = $9,000. **Net $33,776** (1.97%).
+
+The hedge doesn't give the same result in both cases, mainly because of the basis.`,
+   sheet:[
+    ["(b)(ii) Interest rate hedge using June futures"],
+    ["Amount invested on 1 May ($)",{f:"=B7",v:"4,106,473"}],
+    ["Hedge: SELL June futures now"],
+    ["Contract size ($)",500000],
+    ["Contracts = amount / 500,000",{f:"=B22/B24",v:"8.21"}],
+    ["Contracts sold",8],
+    ["June futures price today",96.1],
+    ["Spot price today (100 - 3.3)",{f:"=100-3.3",v:"96.70"}],
+    ["Basis today",{f:"=B28-B27",v:"0.60"}],
+    ["Months to expiry: today / at 1 May",6,2],
+    ["Unexpired basis on 1 May",{f:"=B29*C30/B30",v:"0.20"}],
+    [""],
+    ["","Base rate +0.5%","Base rate -0.5%"],
+    ["Base rate on 1 May",{f:"=0.033+0.005",v:"0.038"},{f:"=0.033-0.005",v:"0.028"}],
+    ["Deposit rate (base - 0.3%)",{f:"=B34-0.003",v:"0.035"},{f:"=C34-0.003",v:"0.025"}],
+    ["Deposit interest for 5 months ($)",{f:"=B22*B35*5/12",v:"59,886"},{f:"=B22*C35*5/12",v:"42,776"}],
+    ["Futures price on 1 May",{f:"=100-B34*100-B31",v:"96.00"},{f:"=100-C34*100-B31",v:"97.00"}],
+    ["Ticks gained/(lost), sold at 96.10",{f:"=(B27-B37)*100",v:"10"},{f:"=(B27-C37)*100",v:"(90)"}],
+    ["Futures gain/(loss) $",{f:"=B38*12.5*B26",v:"1,000"},{f:"=C38*12.5*B26",v:"(9,000)"}],
+    ["Net interest return ($)",{f:"=B36+B39",v:"60,886"},{f:"=C36+C39",v:"33,776"}],
+    ["Effective annual rate",{f:"=B40/B22*12/5",v:"0.0356"},{f:"=C40/B22*12/5",v:"0.0197"}]
+   ],
+   mistakes:[
+    "Wrong direction, and the biggest error in the answer. A depositor loses when rates fall, so Avira should BUY futures, whose price rises when rates fall. Selling makes the futures add to the loss instead of offsetting it. (about 2 marks lost)",
+    "The number of contracts is not adjusted for time. The deposit is 5 months but the contracts are 3 months, so it should be amount / 500,000 x 5/3 = 14 contracts, not 8. (about 1 mark lost)",
+    "Uses $4,106,473 carried over from the wrong forward in (b)(i). The correct amount is $4,200,098. (follow-through: no extra marks lost)",
+    "The conclusion blames the basis, but the uneven result comes from the wrong direction and too few contracts. Done correctly, both cases give $59,501 (3.40%). (about 1 mark lost)",
+    "What's right: the basis, unexpired basis, deposit rates, futures prices on 1 May and the $12.50 tick value. These earn the marks this part gets."
+   ]},
   why:`Steps the marker ticks: (1) depositing, so worried about rates falling, so BUY futures; (2) contracts = amount / contract size x (5 months / 3 months) = 14; (3) basis = spot price (100 - 3.3 = 96.70) less futures (96.10) = 0.60, closing evenly over 6 months to end of June, so 0.20 left on 1 May; (4) futures price on 1 May = 100 - new base rate - unexpired basis; (5) gain or loss = ticks x $12.50 x contracts; (6) net return and effective rate. Both answers coming out the same shows the hedge works, and that is worth saying.`},
  {id:"(b)(iii)",marks:9,req:"Report: comment on results in (b)(i) and (ii), and answer the BoD on non-derivative alternatives for the receipt and on margin requirements.",
   word:`## 4. Comments on the results and the board's questions
@@ -263,6 +376,39 @@ Whichever way rates move, Avira Ltd earns about $59,501, an effective rate of **
    ["Deposit $ at 3.0% for 4 months, value on 1 May",{f:"=B47*(1+B5*4/12)",v:"4,200,098"}],
    ["Margin cost if $1,000 per contract (assumed) at 5.4% for 4 months",{f:"=1000*B26*0.054*4/12",v:"252"}]
   ],
+  alt:{score:"3/9",
+   word:`## 4. Comments and the board's questions
+**Currency hedge**
+- The forward gives $4,106,473 and the option gives $4,047,619, so the forward is better and should be used.
+- The option would only be better if the BC strengthened a lot before 1 May, which can't be predicted.
+- The forward has to be honoured even if the customer doesn't pay.
+
+**Hedging without derivatives**
+A money market hedge can be used: borrow BC now, convert at spot and deposit the $ until 1 May. Borrowing BC357m / 1.066 = BC334.9m, converted at 84 = $3,986,867, invested at 3.0% gives **$4,106,473**, the same as the forward.
+
+Other options are invoicing in $ and leading and lagging.
+
+**Interest rate hedge**
+- The futures hedge gives $60,886 if rates rise and $33,776 if rates fall, so it doesn't fully protect Avira Ltd. This is due to basis risk.
+- An FRA might be better, as it can be tailored to the exact amount and period.
+
+**Margin requirements**
+- When futures are bought or sold, Avira Ltd has to pay an initial margin to the exchange. This is a fee for dealing in futures, so the board is right that futures can be expensive.
+- Because of this, an FRA may be cheaper, as there is no margin.`,
+   sheet:[
+    ["(b)(iii) Money market hedge"],
+    ["Borrow BC now = 357m / 1.066",{f:"=B2/(1+B4)",v:"334,896,811"}],
+    ["Convert at spot to $",{f:"=B46/B3",v:"3,986,867"}],
+    ["Invest $ at 3.0% to 1 May",{f:"=B47*(1+B5)",v:"4,106,473"}]
+   ],
+   mistakes:[
+    "The money market hedge uses the annual 6.6% and 3.0% without the 4/12 adjustment, the same slip as in (b)(i). Correct: borrow BC349.3m, convert to $4,158,513, which grows to $4,200,098. Noticing that it equals the forward still earns credit. (about 1 mark lost)",
+    "Initial margin is called a fee. It is a returnable deposit: Avira's own money, often earning interest. The only real cost is funding it, for example at the 5.4% overdraft rate. So the board is not really right. (about 1.5 marks lost)",
+    "Variation margin (daily marking to market and margin calls) is not mentioned at all. (about 1 mark lost)",
+    "Blames basis risk for the uneven futures result, but the question says to assume no basis risk. The real cause is the wrong direction and number of contracts. (about 1 mark lost)",
+    "Thin on the forward v option comparison: no breakeven, nothing on the size of the premium (about 4.8% of the receipt), nothing on counterparty risk, and no explanation of why the forward and money market hedge match (interest rate parity). (about 1 mark lost)",
+    "The other non-derivative methods are only listed, not explained (matching, netting, and how leading and lagging would actually work here). (about 0.5 mark lost)"
+   ]},
   why:`This part is all about analysis and judgement, so do not just repeat numbers. Compare the two currency results and say why they differ (the premium). Explain when the option is worth it (breakeven, uncertain receipt). The money market hedge giving exactly the forward figure is a strong point: it shows interest rate parity, and it costs little time because the workings are already in the sheet. Margins: define initial and variation margin, then answer the actual question. It is a deposit, not a cost, and the cost is only the funding (quantify roughly using the 5.4% overdraft, which is why that rate was in the exhibit). Mentioning the FRA as a no-margin alternative is a nice extra.`},
  {id:"(b)(iv)",marks:9,req:"Report: discuss whether managing financial risk would benefit Avira Ltd, and whether it should communicate its risk management approach to stakeholders.",
   word:`## 5. Should Avira Ltd manage financial risk?
@@ -293,6 +439,32 @@ The risks are that too much detail could help competitors (for example the Cardo
 - Buy 14 June futures to lock in about 3.4% on the five-month deposit. Margin is a deposit, and its funding cost is small.
 - Manage financial risk selectively under a board-approved policy, and communicate the approach to each stakeholder group at the right level of detail.
 - Deal with the Cardonia problem through operational measures rather than derivatives.`,
+  alt:{score:"4/9, plus about 4/10 professional marks",
+   word:`## 5. Should Avira Ltd manage financial risk?
+According to Modigliani and Miller, hedging adds value to a company because it reduces risk, so the marketing director is wrong.
+
+Reasons Avira Ltd should manage its risks:
+- Revenue is now in many currencies and is growing, so exchange rate movements could have a big effect on profit.
+- Reducing volatility in cash flows reduces the risk of financial distress.
+- Stable cash flows will help fund the expansion of the production facilities.
+- Lenders may offer better terms if risks are managed.
+
+However, hedging has costs such as option premiums, and the board should make sure the benefits are greater than the costs.
+
+## 6. Communicating the approach
+Avira Ltd should communicate its risk management approach to stakeholders:
+- Shareholders will understand the risks of the company better.
+- Lenders will be more willing to lend.
+- Employees will feel more secure.
+
+However, communicating too much could give information to competitors.`,
+   mistakes:[
+    "Gets Modigliani and Miller backwards. MM says that in a perfect market hedging adds NO value, because shareholders can diversify themselves. That actually supports the marketing director; the case for hedging rests on market imperfections. (about 1.5 marks lost)",
+    "Missing some of the imperfection arguments: information asymmetry (managers know the exposures better than shareholders), tax, and the underinvestment problem. (about 1 mark lost)",
+    "No recommendation for a board-approved hedging policy (what to hedge, which instruments, limits, no speculation, controls). (about 1 mark lost)",
+    "Communication leaves out managers, even though the exhibit names them. Nothing on reporting rules (IFRS 7, hedge accounting) or governance codes, and no tailoring of the message for each group. (about 1.5 marks lost)",
+    "Professional marks: the report has no conclusion or summary of recommendations, the introduction is very short, and there is little scepticism (it accepts the margin and basis points without question). About 4/10 instead of 8 to 9."
+   ]},
   why:`Classic "should companies hedge" debate: start with the MM view (supports the marketing director), then give the imperfections that make hedging worthwhile (financial distress, tax, debt capacity, underinvestment, information asymmetry), and link each one to Avira (growth, expansion, many currencies). End with a policy recommendation. For communication, cover each stakeholder group named in the exhibit, then add the downsides and a tailored approach. Professional marks (10): report format with headings, an intro and a conclusion, using the scenario facts, clear recommendations, and scepticism (checking whether Cardonia is really about FX, and the realism of the futures assumptions).`}
  ]},
 {exam:"Paste test (sample)",n:"1",section:"Sample",topic:"Try the copy buttons here before the mock",marks:4,
@@ -322,7 +494,7 @@ const $=id=>document.getElementById(id);
 const exOf=q=>q.exam||'Mock exam';
 const key=q=>exOf(q)+'|'+q.n;
 const exams=[...new Set(QUESTIONS.map(exOf))];
-const parts={};
+const parts={}, views={};
 
 $('exam').innerHTML=exams.map(e=>`<option>${esc(e)}</option>`).join('');
 const saved=store.get('acca-exam',null);
@@ -357,13 +529,15 @@ function sheetHtml(rows,pk,st){
 const tsv=(rows,get)=>rows.map(r=>r.map(get).join('\t')).join('\n');
 
 function partHtml(q,p,pi){
-  const pk=key(q)+'#'+pi; parts[pk]=p;
+  const pk=key(q)+'#'+pi, v=views[pk]||(p.alt?'alt':'ok'), s=v==='alt'&&p.alt?{...p,...p.alt}:p; parts[pk]=s;
   return `<div class="part">
     <div class="ph"><b>${esc(p.id||'')}</b><span class="tag">${p.marks?esc(p.marks)+' marks':''}</span></div>
     ${p.req?`<p class="req">${esc(p.req)}</p>`:''}
     <div class="ans">
-      ${p.word?`<div class="blk"><div class="blkh"><span>Word processing area</span><div><button class="sm" type="button" data-copy="rich" data-p="${pk}">Copy text</button><button class="sm" type="button" data-copy="plain" data-p="${pk}">Copy plain</button></div></div><div class="doc">${wordHtml(p.word)}</div></div>`:''}
-      ${p.sheet?`<div class="blk"><div class="blkh"><span>Spreadsheet area: click cell A${p.start||1}, then paste</span><div><button class="sm" type="button" data-copy="fx" data-p="${pk}">Copy with formulas</button><button class="sm" type="button" data-copy="vals" data-p="${pk}">Copy values</button></div></div><div class="sheet">${sheetHtml(p.sheet,pk,p.start||1)}</div></div>`:''}
+      ${p.alt?`<div class="seg" role="group" aria-label="Which version"><button type="button" class="sm${v==='alt'?' on':''}" data-view="alt" data-p="${pk}">Version with mistakes</button><button type="button" class="sm${v==='ok'?' on':''}" data-view="ok" data-p="${pk}">Correct answer</button></div>`:''}
+      ${v==='alt'&&p.alt&&p.alt.mistakes?`<details class="errs"><summary>Show the ${p.alt.mistakes.length} mistakes in this version (scores about ${esc(p.alt.score)})</summary><ol>${p.alt.mistakes.map(m=>`<li>${esc(m)}</li>`).join('')}</ol></details>`:''}
+      ${s.word?`<div class="blk"><div class="blkh"><span>Word processing area</span><div><button class="sm" type="button" data-copy="rich" data-p="${pk}">Copy text</button><button class="sm" type="button" data-copy="plain" data-p="${pk}">Copy plain</button></div></div><div class="doc">${wordHtml(s.word)}</div></div>`:''}
+      ${s.sheet?`<div class="blk"><div class="blkh"><span>Spreadsheet area: click cell A${s.start||1}, then paste</span><div><button class="sm" type="button" data-copy="fx" data-p="${pk}">Copy with formulas</button><button class="sm" type="button" data-copy="vals" data-p="${pk}">Copy values</button></div></div><div class="sheet">${sheetHtml(s.sheet,pk,s.start||1)}</div></div>`:''}
       ${p.why?`<div class="why"><h4>Why, and what the marker looks for</h4>${esc(p.why)}</div>`:''}
     </div>
   </div>`;
@@ -412,6 +586,8 @@ async function copy(plain,html){
   }
 }
 $('list').addEventListener('click',e=>{
+  const vb=e.target.closest('button[data-view]');
+  if(vb){views[vb.dataset.p]=vb.dataset.view;render();return}
   const c=e.target.closest('button[data-copy]');
   if(c){const p=parts[c.dataset.p],t=c.dataset.copy;
     if(t==='rich')copy(wordPlain(p.word),wordHtml(p.word));
