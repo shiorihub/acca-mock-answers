@@ -467,6 +467,189 @@ However, communicating too much could give information to competitors.`,
    ]},
   why:`Classic "should companies hedge" debate: start with the MM view (supports the marketing director), then give the imperfections that make hedging worthwhile (financial distress, tax, debt capacity, underinvestment, information asymmetry), and link each one to Avira (growth, expansion, many currencies). End with a policy recommendation. For communication, cover each stakeholder group named in the exhibit, then add the downsides and a tailored approach. Professional marks (10): report format with headings, an intro and a conclusion, using the scenario facts, clear recommendations, and scepticism (checking whether Cardonia is really about FX, and the realism of the futures assumptions).`}
  ]},
+{exam:"AFM final mock (26-4)",n:"2",section:"Section B",topic:"Zyvera Co and Vetra Co: acquisition, share-for-share, competition authority",marks:25,
+ q:"Zyvera Co (listed, PAT $548m, 800m shares, $8.22) plans a share-for-share bid of 2 Zyvera shares for 3 Vetra shares for unlisted Vetra Co (PAT $135m, 450m shares). Use Zyvera's P/E for Vetra, $27m post-tax synergies, and the CEO expects P/E +10% after the deal. Vetra wants at least a 20% premium and no fall in EPS. Combined market share 26% vs the 25% investigation threshold.\n\nVersion with mistakes scores about 10.5/25 (42%), including about 1.5/5 professional marks.",
+ parts:[
+ {id:"(a)",marks:5,req:"Calculate the pre-acquisition value of equity for both companies and the additional value created by the acquisition.",
+  word:`## (a) Value of equity and value created
+Zyvera Co's market value is $6,576m (800m shares x $8.22). Its EPS is $0.685, which gives a P/E of 12.0.
+
+As the CEO asked, using the same P/E, Vetra Co's equity is worth $1,620m ($135m x 12.0), or $3.60 a share.
+
+After the acquisition, combined earnings including the $27m synergies are $710m. If the P/E rises by 10% to 13.2, the combined company is worth $9,372m. The two companies are worth $8,196m separately, so the deal creates about **$1,176m** of extra value.
+
+Only $324m of this comes from the synergies themselves (27 x 12.0). The other $852m depends entirely on the market re-rating the whole group by 10%. That is only the CEO's view and may not happen.`,
+  start:1,
+  sheet:[
+   ["(a) Pre-acquisition values","Zyvera","Vetra"],
+   ["Profit after tax ($m)",548,135],
+   ["Shares in issue (m)",800,450],
+   ["EPS ($)",{f:"=B2/B3",v:"0.685"},{f:"=C2/C3",v:"0.300"}],
+   ["Share price ($)",8.22,{f:"=C4*C6",v:"3.60"}],
+   ["P/E ratio",{f:"=B5/B4",v:"12.0"},{f:"=B6",v:"12.0"}],
+   ["Value of equity ($m)",{f:"=B3*B5",v:"6,576"},{f:"=C3*C5",v:"1,620"}],
+   [""],
+   ["Combined company after the acquisition"],
+   ["Earnings incl. $27m synergies ($m)",{f:"=B2+C2+27",v:"710"}],
+   ["P/E after 10% rise",{f:"=B6*1.1",v:"13.2"}],
+   ["Combined value ($m)",{f:"=B10*B11",v:"9,372"}],
+   ["Less: values before ($m)",{f:"=-(B7+C7)",v:"(8,196)"}],
+   ["Additional value created ($m)",{f:"=B12+B13",v:"1,176"}],
+   ["of which: synergies at P/E 12",{f:"=27*B6",v:"324"}],
+   ["of which: P/E re-rating",{f:"=B14-B15",v:"852"}]
+  ],
+  alt:{score:"2.5/5",
+   word:`## (a)
+Zyvera Co: EPS = 548/800 = $0.685, P/E = 8.22/0.685 = 12. Value of equity = 800m x $8.22 = $6,576m.
+
+Vetra Co: using the same P/E of 12, value = 135 x 12 = $1,620m ($3.60 per share).
+
+Combined value = (548 + 135 + 27) x 12 = $8,520m.
+
+Additional value created = 8,520 - 6,576 - 1,620 = **$324m**, which is the value of the synergies.`,
+   start:1,
+   sheet:[
+    ["(a) Pre-acquisition values","Zyvera","Vetra"],
+    ["Profit after tax ($m)",548,135],
+    ["Shares in issue (m)",800,450],
+    ["EPS ($)",{f:"=B2/B3",v:"0.685"},{f:"=C2/C3",v:"0.300"}],
+    ["Share price ($)",8.22,{f:"=C4*C6",v:"3.60"}],
+    ["P/E ratio",{f:"=B5/B4",v:"12.0"},{f:"=B6",v:"12.0"}],
+    ["Value of equity ($m)",{f:"=B3*B5",v:"6,576"},{f:"=C3*C5",v:"1,620"}],
+    [""],
+    ["Combined company"],
+    ["Earnings incl. synergies ($m)",{f:"=B2+C2+27",v:"710"}],
+    ["Combined value at P/E 12 ($m)",{f:"=B10*B6",v:"8,520"}],
+    ["Additional value created ($m)",{f:"=B11-B7-C7",v:"324"}]
+   ],
+   mistakes:[
+    "Ignores the CEO's expected 10% rise in P/E. The combined value should be 710 x 13.2 = $9,372m, so the value created is $1,176m, not $324m. (about 2 marks lost)",
+    "No comment that most of the value comes from the P/E re-rating rather than the synergies, or that the re-rating is only the CEO's opinion. (about 0.5 mark lost)",
+    "What's right: both pre-acquisition values, the P/E of 12 and combined earnings of $710m. (marks earned)"
+   ]},
+  why:`Value of equity = shares x price for the listed company. Vetra's value = its earnings x Zyvera's P/E, as the CEO asked. Value created = combined value after the deal (earnings including synergies x the new, higher P/E) less the two values before. Splitting the gain into synergies and re-rating is a quick win for analysis marks, because it shows how much depends on the CEO's assumption.`},
+ {id:"(b)",marks:8,req:"Estimate the impact on both sets of shareholders' wealth, including EPS for Vetra's majority shareholder, and advise whether both sets of shareholders are likely to approve.",
+  word:`## (b) Impact on shareholders
+Under the offer of 2 Zyvera shares for every 3 Vetra shares, Zyvera issues 300m new shares, giving 1,100m in total. On the CEO's figures, the share price after the deal is about $8.52.
+
+- Zyvera shareholders: their shares go from $6,576m to $6,816m, a gain of $240m (3.6%).
+- Vetra shareholders: they receive shares worth $2,556m for a company valued at $1,620m, a gain of $936m (57.8%). This is well above the 20% minimum premium.
+
+So Vetra's shareholders take about 80% of the total gain of $1,176m.
+
+**EPS**
+- Combined EPS is $0.645 ($710m / 1,100m shares).
+- For Vetra's majority shareholder, each Vetra share becomes 2/3 of a Zyvera share. Earnings per original share therefore rise from $0.300 to $0.430, an increase of 43%. EPS does not fall, so the majority shareholder's condition is met.
+- For Zyvera's shareholders, EPS falls from $0.685 to $0.645, a dilution of 5.8%.
+
+**Will shareholders approve?**
+Vetra's shareholders are very likely to accept, with a 58% premium and higher EPS. The rumoured rival bid may push them to hold out for a good price, but this offer is already generous.
+
+Zyvera's shareholders are less clear-cut. Their gain is small and rests entirely on the P/E rising by 10%. If the P/E stays at 12.0, the share price after the deal is about $7.75. Zyvera's shareholders would then lose about $380m, while Vetra's shareholders still gain $704m. Zyvera's shareholders also suffer EPS dilution. Zyvera's own profit growth has been minimal recently, so the market may doubt the re-rating.
+
+Other reasons for caution:
+- Vetra is unlisted, so using Zyvera's P/E probably overvalues it. Unlisted companies normally trade at a discount.
+- The $27m synergies assume suppliers will accept lower prices and that duplicated functions can be removed smoothly.
+
+**Advice:** the share exchange is too generous. On the same assumptions, Vetra's shareholders would get their 20% premium with about 0.47 Zyvera shares per Vetra share (around 209m new shares), and their EPS would still rise. Zyvera's board should open with a lower ratio than 2 for 3 and leave room to negotiate, keeping an eye on the rival bidder. As the offer stands, Vetra's shareholders would approve, but Zyvera's shareholders may well not.`,
+  start:18,
+  sheet:[
+   ["(b) Share-for-share: 2 Zyvera for 3 Vetra"],
+   ["New Zyvera shares issued (m)",{f:"=C3*2/3",v:"300"}],
+   ["Total shares after (m)",{f:"=B3+B19",v:"1,100"}],
+   ["Share price after ($)",{f:"=B12/B20",v:"8.52"}],
+   ["","Zyvera holders","Vetra holders"],
+   ["Value after ($m)",{f:"=B3*B21",v:"6,816"},{f:"=B19*B21",v:"2,556"}],
+   ["Value before ($m)",{f:"=B7",v:"6,576"},{f:"=C7",v:"1,620"}],
+   ["Gain ($m)",{f:"=B23-B24",v:"240"},{f:"=C23-C24",v:"936"}],
+   ["Gain %",{f:"=B25/B24",v:"0.036"},{f:"=C25/C24",v:"0.578"}],
+   [""],
+   ["Combined EPS after ($)",{f:"=B10/B20",v:"0.645"}],
+   ["EPS before ($)",{f:"=B4",v:"0.685"},{f:"=C4",v:"0.300"}],
+   ["EPS after, per original share ($)",{f:"=B28",v:"0.645"},{f:"=B28*2/3",v:"0.430"}],
+   ["Change in EPS %",{f:"=B30/B29-1",v:"(0.058)"},{f:"=C30/C29-1",v:"0.434"}],
+   [""],
+   ["Sensitivity: P/E stays at 12.0"],
+   ["Share price after ($)",{f:"=B10*B6/B20",v:"7.75"}],
+   ["Gain/(loss) ($m)",{f:"=B3*B34-B7",v:"(380)"},{f:"=B19*B34-C7",v:"704"}],
+   [""],
+   ["Terms giving Vetra exactly a 20% premium"],
+   ["Value Vetra holders need ($m)",{f:"=C7*1.2",v:"1,944"}],
+   ["New shares needed (m)",{f:"=B38*B3/(B12-B38)",v:"209.4"}],
+   ["Zyvera shares per Vetra share",{f:"=B39/C3",v:"0.465"}]
+  ],
+  alt:{score:"3.5/8",
+   word:`## (b)
+Zyvera will issue 2 shares for every 3 Vetra shares = 300m new shares, total 1,100m shares.
+New share price = 8,520 / 1,100 = $7.75.
+
+Zyvera shareholders: 800m x 7.75 = $6,196m, compared with $6,576m before, a loss of $380m (5.8%).
+Vetra shareholders: 300m x 7.75 = $2,324m, compared with $1,620m before, a gain of $704m (43.4%). This is above the 20% premium they want.
+
+EPS after = 710 / 1,100 = $0.645. Vetra's EPS was $0.30, so EPS increases by 115% and the majority shareholder will be happy.
+Zyvera's EPS falls from $0.685 to $0.645.
+
+Conclusion: Vetra's shareholders will approve, as they get a big premium and higher EPS. Zyvera's shareholders lose value and EPS, so they will not approve, and the board should not go ahead with the acquisition.`,
+   start:14,
+   sheet:[
+    ["(b) 2 Zyvera shares for 3 Vetra shares"],
+    ["New shares issued (m)",{f:"=C3*2/3",v:"300"}],
+    ["Total shares (m)",{f:"=B3+B15",v:"1,100"}],
+    ["Share price after ($)",{f:"=B11/B16",v:"7.75"}],
+    ["","Zyvera","Vetra"],
+    ["Value after ($m)",{f:"=B3*B17",v:"6,196"},{f:"=B15*B17",v:"2,324"}],
+    ["Value before ($m)",{f:"=B7",v:"6,576"},{f:"=C7",v:"1,620"}],
+    ["Gain/(loss) ($m)",{f:"=B19-B20",v:"(380)"},{f:"=C19-C20",v:"704"}],
+    ["Gain/(loss) %",{f:"=B21/B20",v:"(0.058)"},{f:"=C21/C20",v:"0.434"}],
+    [""],
+    ["EPS after ($)",{f:"=B10/B16",v:"0.645"}],
+    ["EPS before ($)",{f:"=B4",v:"0.685"},{f:"=C4",v:"0.300"}],
+    ["Change in EPS %",{f:"=B24/B25-1",v:"(0.058)"},{f:"=B24/C25-1",v:"1.152"}]
+   ],
+   mistakes:[
+    "Carries forward the $8,520m from (a), which has no P/E uplift. You still get own-figure marks for the method, but the conclusion ends up wrong. On the CEO's figures the price is $8.52, Zyvera's holders gain $240m (3.6%) and Vetra's holders gain $936m (57.8%).",
+    "Vetra's EPS comparison ignores the exchange ratio. A Vetra share becomes only 2/3 of a Zyvera share, so compare $0.645 x 2/3 = $0.430 with $0.300: a rise of 43%, not 115%. (about 1.5 marks lost)",
+    "Recommends dropping the deal outright instead of advising on the terms. The real issue is that 2 for 3 gives Vetra far more than the 20% it needs; about 0.47 Zyvera shares per Vetra share would be enough. (about 1.5 marks lost)",
+    "No scepticism: using a listed company's P/E for unlisted Vetra, whether the synergies are achievable, the rival bidder, and Zyvera's weak profit growth. (about 1 mark lost)",
+    "What's right: the 300m new shares, the before-and-after wealth method, the 20% premium test, and Zyvera's EPS dilution. (marks earned)"
+   ]},
+  why:`Steps: new shares = Vetra shares x 2/3; price after = combined value / total shares; then compare each group's wealth before and after. For EPS, the trap is the exchange ratio: a Vetra holder's earnings per ORIGINAL share = combined EPS x 2/3. The marks for "advise" go to judgement: who gets the gain, how much relies on the P/E assumption (a sensitivity at P/E 12 shows it), and suggesting better terms. Working out the ratio that gives exactly 20% is a strong commercial acumen point.`},
+ {id:"(c)",marks:7,req:"Discuss the factors Vellora's competition authority is likely to consider if it investigates the acquisition.",
+  word:`## (c) Competition authority
+The combined market share of 26% is only just above the 25% threshold, so an investigation is likely. That does not mean the deal will be blocked: the authority will weigh any harm to competition against the benefits. It is likely to consider the following.
+
+- **Market definition.** If online supermarkets count as part of the market, Zyvera's real share may be below 25%. The CEO's point about online competition supports this.
+- **Regional overlap.** Vetra is a regional chain, so in its regions the combined share could be far higher than 26%. That could reduce choice and allow higher local prices, which the national figure hides.
+- **Prices, choice and quality.** Whether the combined group could raise prices or cut range and quality once a competitor disappears.
+- **Whether the synergies reach consumers.** Part of the $27m saving comes from paying suppliers less. The authority will want evidence that savings feed through to lower shelf prices rather than just higher profit, and it may be concerned about the group's buying power over small suppliers.
+- **Innovation and investment.** The new mobile app is a benefit, as it helps the group compete with online grocers, but the authority will want firm commitments, not just intentions.
+- **Jobs.** The CEO says new jobs will be created, but removing duplicated functions will also cut jobs. The net effect needs to be shown.
+- **Market structure and barriers to entry.** M&A in the sector has been increasing, so the authority may be wary of further consolidation. How easily new or online competitors can enter will also matter.
+- **The rival bidder.** If a rival bought Vetra instead, the effect on competition could be different, and the authority may take this into account.
+
+Likely outcome: as the threshold is only slightly exceeded, the deal could be approved with conditions, such as selling stores in overlapping regions or giving commitments on prices. Zyvera should be ready to offer these to avoid delay.`,
+  alt:{score:"3/7, plus about 1.5/5 professional marks",
+   word:`## (c)
+The competition authority investigates any acquisition that gives a market share of 25% or more. As Zyvera will have 26% after the acquisition, the authority will block it unless Zyvera can show that the benefits are bigger.
+
+Factors the authority will consider:
+- Prices: whether prices for customers will go up because there is less competition.
+- Choice: whether customers will have less choice of supermarkets.
+- Cost savings: the $27m synergies could lead to lower prices.
+- Jobs: the new mobile app will create new jobs.
+- Innovation: the mobile app will help Zyvera compete with online supermarkets.
+
+Overall the benefits seem to outweigh the harm, so the authority will probably approve it.`,
+   mistakes:[
+    "Going over 25% only triggers an investigation; the deal is not blocked by default. (about 0.5 mark lost)",
+    "Misses regional overlap. Vetra is a regional chain, so local market shares could be far higher than 26%. (about 1 mark lost)",
+    "Misses market definition. Counting online supermarkets could bring the share below 25%. (about 1 mark lost)",
+    "Takes the benefits at face value. The synergies partly come from squeezing suppliers (a buyer-power concern), savings may not be passed on to shoppers, and removing duplicated functions means job losses as well as new jobs. (about 1 mark lost)",
+    "No mention of possible conditions (selling stores in overlapping areas, price commitments), barriers to entry, the consolidation trend or the rival bidder. (about 0.5 mark lost)",
+    "Professional marks across the whole question: very little scepticism or commercial judgement, and the advice in (b) is a simple yes or no. About 1.5/5."
+   ]},
+  why:`Use the exhibit: each sentence in the competition regulator exhibit is a hint (25% threshold, harm to prices, choice, quality and innovation, versus efficiency gains, investment and jobs). Then add judgement: market definition (online), regional share, whether the claimed benefits are real (suppliers squeezed, job cuts from duplication), and likely remedies. Ending with a likely outcome earns the professional marks.`}
+ ]},
 {exam:"Paste test (sample)",n:"1",section:"Sample",topic:"Try the copy buttons here before the mock",marks:4,
  q:"Sample question for testing the copy and paste only. A project costs $1,000k now and returns $400k, $450k and $500k over the next three years. Cost of capital 10%.",
  parts:[
